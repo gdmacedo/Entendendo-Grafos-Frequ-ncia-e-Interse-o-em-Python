@@ -1,0 +1,45 @@
+"""
+Projeto...: Entendendo Grafos: Frequência e Interseção em Python
+Módulo....: Vetores no Grafo Generativo
+Data......: 11 de Fevereiro de 2026
+Autor.....: Macedo, Glener Diniz
+Descrição.: Em um laboratório futurista, cientistas utilizam um banco de dados Neo4J para armazenar conexões entre conceitos
+            extraídos por uma inteligência artificial generativa. Cada conceito é representado como uma string de palavras 
+            separadas por vírgula, formando um vetor de palavras não estruturadas. Para treinar o mecanismo de busca semântica, 
+            é necessário calcular o grau de similaridade entre dois desses vetores, baseando-se no número de elementos comuns.
+
+            Sua tarefa é: dado dois vetores de palavras (cada um representado por uma string de palavras separadas por vírgula), 
+            encontre quantas palavras aparecem em ambos. A ordem das palavras não importa, e cada palavra deve ser considerada 
+            apenas uma vez, independentemente de quantas vezes apareça em um vetor.
+
+Entrada...: Uma única linha com diversas palavras separadas por espaço, representando os fragmentos de memórias armazenados.
+
+Saída.....: Imprima um único número inteiro indicando quantas palavras aparecem em ambos os vetores.
+
+Exemplos
+A tabela abaixo apresenta exemplos de entrada e saída:
+
+Entrada	                          Saída
+node,ai,graph,vector
+graph,neo4j,vector,llm	            2
+
+embedding,gpt,cypher
+vector,graph,database               0
+
+data,model,neo,genai
+genai,data,ai,neo                   3
+
+"""
+# Leitura das duas linhas de entrada, separadas por vírgulas
+linha1 = input().strip()
+linha2 = input().strip()
+
+# Criação dos conjuntos (remove duplicatas automaticamente)
+conjunto1 = set(linha1.split(','))
+conjunto2 = set(linha2.split(','))
+
+# Interseção entre os dois conjuntos: palavras que aparecem em ambos
+qtd_comum = len(conjunto1 & conjunto2)
+
+# Saída: quantidade de palavras em comum
+print(qtd_comum)

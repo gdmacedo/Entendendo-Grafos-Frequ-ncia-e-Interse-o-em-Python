@@ -1,0 +1,48 @@
+"""
+Projeto...: Entendendo Grafos: Frequência e Interseção em Python
+Módulo....: Vetores Da Memoria Digital
+Data......: 11 de Fevereiro de 2026
+Autor.....: Macedo, Glener Diniz
+Descrição.: Na cidade digital de Neopolis, cientistas utilizam o Neo4J para conectar memórias não estruturadas
+            armazenadas em grandes bancos de vetores. As memórias, que vieram de sessões antigas de GenAI, 
+            são salvas em uma longa sequência de palavras. Quando é preciso buscar informações, a IA de Neopolis 
+            precisa identificar quais palavras aparecem mais de uma vez nessas memórias — são os chamados “vetores-chave”.
+
+            Sua missão é ajudar a IA a identificar rapidamente as palavras que aparecem múltiplas vezes na sequência recebida. 
+            Escreva um programa que receba uma única linha contendo várias palavras separadas por espaço, 
+            e retorne uma string com todas as palavras repetidas na ordem em que aparecem pela primeira vez repetidas. 
+            Se nenhuma palavra se repetir, exiba apenas “NENHUMA”.
+
+Entrada...: Uma única linha com diversas palavras separadas por espaço, representando os fragmentos de memórias armazenados.
+
+
+Saída.....: Uma única linha com cada palavra repetida uma única vez, separadas por espaço, na ordem em que aparecem, 
+            ou “NENHUMA” caso nenhuma palavra se repita.
+
+
+Exemplos
+A tabela abaixo apresenta exemplos de entrada e saída:
+
+Entrada	                                          Saída
+astro dados mapa astro codigo dados	          astro dados
+net grafo vetor net vetor grafo net	          net vetor grafo
+genai banco registro memoria	                  NENHUMA
+
+"""
+# Entrada: uma linha contendo palavras separadas por espaço.
+palavras = input().strip().split()
+
+# Lista que vai guardar as palavras repetidas (sem duplicar).
+saida = []
+
+for palavra in palavras:
+    # Verifica se a palavra aparece mais de uma vez na lista original
+    # e se ainda não foi adicionada à lista de saída.
+    if palavras.count(palavra) > 1 and palavra not in saida:
+        saida.append(palavra)
+
+# Saída das palavras repetidas na ordem da primeira aparição.
+if saida:
+    print(' '.join(saida))
+else:
+    print("NENHUMA")
